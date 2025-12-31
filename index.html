@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe Game</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#101323] via-[#1a1f3c] to-[#0e2254] flex flex-col items-center justify-center text-white px-4">
+
+  <!-- Heading -->
+  <h1 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-wide">
+    Tic-Tac-Toe Game
+  </h1>
+
+  <!-- Turn Indicator -->
+  <div id="turn" class="text-xl mb-6 font-semibold">
+    Player X's Turn
+  </div>
+
+  <!-- Game Grid -->
+  <div class="grid grid-cols-3 gap-3 bg-white/10 p-5 rounded-xl backdrop-blur-lg shadow-xl">
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+    <div class="cell w-24 h-24 md:w-28 md:h-28 bg-white/20 rounded-xl flex justify-center items-center text-4xl md:text-5xl font-bold cursor-pointer transition hover:bg-white/30"></div>
+  </div>
+
+  <!-- Restart Button -->
+  <button id="resetBtn"
+    class="mt-8 px-6 py-3 text-lg font-semibold bg-blue-600 hover:bg-blue-700 transition rounded-xl shadow-lg">
+    Restart Game
+  </button>
+
+  <!-- Game Logic -->
+  <script>
+    const cells = document.querySelectorAll(".cell");
+    const turnDisplay = document.getElementById("turn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let currentPlayer = "X";
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let isGameOver = false;
+
+    const winningCombos = [
+      [0,1,2], [3,4,5], [6,7,8],  // rows
+      [0,3,6], [1,4,7], [2,5,8],  // columns
+      [0,4,8], [2,4,6]            // diagonals
+    ];
+
+    // Game Click Handler
+    cells.forEach((cell, index) => {
+      cell.addEventListener("click", () => {
+        if (cell.textContent !== "" || isGameOver) return;
+
+        cell.textContent = currentPlayer;
+        board[index] = currentPlayer;
+
+        if (checkWin()) {
+          turnDisplay.textContent = `Player ${currentPlayer} Wins!`;
+          isGameOver = true;
+          return;
+        }
+
+        if (board.every(cell => cell !== "")) {
+          turnDisplay.textContent = "It's a Draw!";
+          isGameOver = true;
+          return;
+        }
+
+        currentPlayer = currentPlayer === "X" ? "Y" : "X";
+        turnDisplay.textContent = `Player ${currentPlayer}'s Turn`;
+      });
+    });
+
+    // Win Check Function
+    function checkWin() {
+      return winningCombos.some(combo => {
+        if (
+          board[combo[0]] &&
+          board[combo[0]] === board[combo[1]] &&
+          board[combo[0]] === board[combo[2]]
+        ) {
+          highlight(combo);
+          return true;
+        }
+        return false;
+      });
+    }
+
+    // Highlight Winning Cells
+    function highlight(combo) {
+      combo.forEach(i => {
+        cells[i].classList.add("bg-green-500", "text-white");
+      });
+    }
+
+    // Reset Game
+    resetBtn.addEventListener("click", () => {
+      board = ["", "", "", "", "", "", "", "", ""];
+      currentPlayer = "X";
+      isGameOver = false;
+
+      cells.forEach(cell => {
+        cell.textContent = "";
+        cell.classList.remove("bg-green-500", "text-white");
+        cell.style.backgroundColor = "rgba(255,255,255,0.2)";
+      });
+
+      turnDisplay.textContent = "Player X's Turn";
+    });
+  </script>
+
+</body>
+</html>
